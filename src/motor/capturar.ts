@@ -17,9 +17,9 @@ async function abre(px: string): Promise<Dono> {
   // Sem segurança entre origens: o navegador é descartável, sem cookie nenhum, e a rede interna já foi barrada no proxy. É o que permite ler o CSS de outro domínio.
   const args = ["--disable-web-security", "--disable-features=IsolateOrigins,site-per-process,WebRtcHideLocalIpsWithMdns", "--force-webrtc-ip-handling-policy=disable_non_proxied_udp", "--disable-quic", "--mute-audio", "--hide-scrollbars", "--proxy-bypass-list=<-loopback>"], proxy = { server: px };
   if (process.platform === "darwin" && existsSync(mac)) return sobe({ executablePath: mac, args, proxy, headless: true });
-  // Na função da Vercel: vários processos e desenho sem WebGL na página toda. Num processo só, a fotografia trava. O navegador não herda as variáveis com segredo.
+  // Na função da Vercel: vários processos e desenho sem WebGL na página toda. Num processo só, a fotografia trava. Sem --no-zygote, a máquina de produção (AWS Lambda) derruba toda aba; a de prévia é outra e não mostra o problema. O navegador não herda as variáveis com segredo.
   const c = (await import("@sparticuz/chromium")).default, executablePath = await c.executablePath(), fora = /disable-features|headless|single-process|in-process-gpu|no-zygote|angle|ignore-gpu/, { PATH, HOME, LD_LIBRARY_PATH, FONTCONFIG_PATH } = process.env;
-  const env = Object.fromEntries(Object.entries({ PATH, HOME: HOME ?? "/tmp", LD_LIBRARY_PATH, FONTCONFIG_PATH }).filter((x): x is [string, string] => !!x[1])); return sobe({ executablePath, args: [...c.args.filter((a: string) => !fora.test(a)), "--disable-gpu", ...args], proxy, headless: true, env });
+  const env = Object.fromEntries(Object.entries({ PATH, HOME: HOME ?? "/tmp", LD_LIBRARY_PATH, FONTCONFIG_PATH }).filter((x): x is [string, string] => !!x[1])); return sobe({ executablePath, args: [...c.args.filter((a: string) => !fora.test(a)), "--disable-gpu", "--no-zygote", "--disable-dev-shm-usage", ...args], proxy, headless: true, env });
 }
 type Achado = { url: string; tipo: string; ct: string; dados: Uint8Array; local: string; hash: string };
 export async function capturar(alvo: string, o: Opcoes, diz: Diz, segundos = 270): Promise<Saida> {
