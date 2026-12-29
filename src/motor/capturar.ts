@@ -90,7 +90,7 @@ async function faz(alvo: string, o: Opcoes, diz: Diz, segundos: number, dono: (f
     resumo.arquivos = Object.entries(arq).map(([nome, b]) => ({ nome, bytes: (b as Uint8Array).length })).sort((a, b) => a.nome.localeCompare(b.nome)).slice(0, 500);
     const zip = zipSync(Object.fromEntries(Object.entries(arq).map(([n, b]) => [n, /\.(jpg|png|webp|avif|woff2?|mp4|webm|gif)$/.test(n) ? [b as Uint8Array, { level: 0 }] : [b as Uint8Array, { level: 6 }]])) as Zippable);
     return { zip, nome: `vibecloner_${u0.hostname.replace(/[^a-z0-9]+/gi, "_")}.zip`, imagens, resumo };
-  } catch (e) { if (e instanceof Falha) throw e; if (/closed|crashed|Target/i.test(String(e))) throw new Falha("O navegador não aguentou esta página. Tente em 1440 px, sem vídeo e com uma página só."); throw e; }
+  } catch (e) { if (e instanceof Falha) throw e; console.error("motor:", String((e as Error)?.stack ?? e).replace(/https?:\/\/[^\s"')]+/g, "[endereço]").slice(0, 1800)); if (/closed|crashed|Target/i.test(String(e))) throw new Falha("O navegador não aguentou esta página. Tente em 1440 px, sem vídeo e com uma página só."); throw e; }
 }
 const norma = (u: string) => { const x = new URL(u); x.hash = ""; if (x.pathname !== "/" && x.pathname.endsWith("/")) x.pathname = x.pathname.slice(0, -1); return x.href; };
 /** Roda na página: cópia sem script, com endereços completos e formulário que não envia. */
