@@ -1,0 +1,1 @@
+import Link from "next/link"; export default function N() { return <div className="b-grade"><section className="b-quadro b-l4"><div className="b-vazio"><p>Esta tela não existe ou não é sua.</p><Link className="b-botao" href="/painel">Voltar à visão geral</Link></div></section></div>; }

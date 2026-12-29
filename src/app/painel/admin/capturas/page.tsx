@@ -1,0 +1,3 @@
+import { Todas } from "@/components/painel/admin"; import { rpc } from "@/lib/db"; import { chefe } from "@/lib/guarda";
+export const metadata = { title: "Todas as capturas" };
+export default async function P({ searchParams }: { searchParams: Promise<{ estado?: string; busca?: string }> }) { const q = await searchParams; await chefe(); const e = ["andando", "pronta", "falhou", "cancelada"].includes(q.estado ?? "") ? q.estado! : "", b = typeof q.busca === "string" ? q.busca.replace(/[%_\\]/g, "").slice(0, 60) : ""; return <Todas key={e + b} l={await rpc("todas", { p_estado: e || null, p_busca: b || null })} estado={e} busca={b} />; }

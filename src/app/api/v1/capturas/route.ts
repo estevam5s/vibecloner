@@ -1,0 +1,4 @@
+import type { NextRequest } from "next/server"; import { inicia } from "@/lib/captura"; import { erro, J, porChave } from "@/lib/chaveapi"; import { rpc } from "@/lib/db"; import type { Item } from "@/lib/tipos";
+export const dynamic = "force-dynamic", maxDuration = 300;
+export async function GET(q: NextRequest) { try { const u = await porChave(q); return J((await rpc<Item[]>("lista", { eu: u.id })).slice(0, 100).map((c) => ({ id: c.id, url: c.url, estado: c.estado, titulo: c.titulo, criado_em: c.criado_em, pacote: c.pacote }))); } catch (x) { return erro(x); } }
+export async function POST(q: NextRequest) { try { const u = await porChave(q), d = await q.json().catch(() => ({})), id = await inicia(u, d && typeof d === "object" ? d : {}, "api"); return J({ id, estado: "andando", acompanhe: `/api/v1/capturas/${id}` }, 202); } catch (x) { return erro(x); } }

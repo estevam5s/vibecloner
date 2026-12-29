@@ -1,0 +1,3 @@
+import { Comparar } from "@/components/painel/telas"; import { uma } from "@/lib/captura"; import { UU } from "@/lib/chaveapi"; import { rpc } from "@/lib/db"; import { dentro } from "@/lib/guarda"; import type { Item } from "@/lib/tipos";
+export const metadata = { title: "Comparar" };
+export default async function P({ searchParams }: { searchParams: Promise<{ a?: string; b?: string }> }) { const q = await searchParams, e = await dentro(), pega = (x?: string) => (typeof x === "string" && UU.test(x) ? uma(x, e.id) : null), [l, a, b] = await Promise.all([rpc<Item[]>("lista", { eu: e.id }), pega(q.a), pega(q.b)]); return <Comparar l={l} a={a} b={b} />; }

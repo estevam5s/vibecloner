@@ -1,0 +1,3 @@
+import { Capturador } from "@/components/painel/nova"; import { rpc } from "@/lib/db"; import { dentro } from "@/lib/guarda"; import { PADRAO } from "@/lib/plano"; import type { Painel } from "@/lib/tipos";
+export const metadata = { title: "Nova captura" };
+export default async function P({ searchParams }: { searchParams: Promise<{ url?: string }> }) { const { url } = await searchParams, e = await dentro(), p = await rpc<Painel>("painel", { eu: e.id }), u = typeof url === "string" ? url.slice(0, 2000) : ""; return <Capturador key={u} url={u} pedido={{ ...PADRAO, ...e.pedido }} resta={Math.max(0, e.limite_dia - p.usadas)} limite={e.limite_dia} cheio={!!p.andando} />; }

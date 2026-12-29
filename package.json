@@ -1,0 +1,31 @@
+{
+  "name": "vibecloner",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "leitor": "node scripts/gera-leitor.mjs",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "tipos": "tsc --noEmit",
+    "motor": "node --no-warnings --experimental-strip-types testes/motor.mjs",
+    "test": "node --no-warnings --experimental-strip-types --test testes/unidade.test.mjs"
+  },
+  "dependencies": {
+    "@paper-design/shaders-react": "^0.0.55",
+    "@sparticuz/chromium": "^153.0.0",
+    "fflate": "^0.8.4",
+    "lucide-react": "^0.542.0",
+    "next": "^15.5.31",
+    "playwright-core": "^1.66.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}
