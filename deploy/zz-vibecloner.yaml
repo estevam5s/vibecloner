@@ -11,14 +11,14 @@ http:
       service: vibecloner
       entryPoints: [https]
       priority: 200
-      middlewares: [vibecloner-login]
+      middlewares: [portao@file, vibecloner-login]
       tls: { certResolver: letsencrypt }
     https-vibecloner:
       rule: "Host(`vibecloner.77-216-203-35.sslip.io`)"
       service: vibecloner
       entryPoints: [https]
       priority: 100
-      middlewares: [compressao-estevam@file, vibecloner-ratelimit]
+      middlewares: [portao@file, compressao-estevam@file, vibecloner-ratelimit]
       tls: { certResolver: letsencrypt }
     http-vibecloner:
       rule: "Host(`vibecloner.77-216-203-35.sslip.io`)"
