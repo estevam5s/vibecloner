@@ -1,0 +1,34 @@
+# VibeCloner (contêiner vibecloner, /opt/vibecloner).
+http:
+  middlewares:
+    vibecloner-ratelimit:
+      rateLimit: { average: 40, period: 1s, burst: 120 }
+    vibecloner-login:
+      rateLimit: { average: 60, period: 1m, burst: 60 }
+  routers:
+    https-vibecloner-api:
+      rule: "Host(`vibecloner.77-216-203-35.sslip.io`) && PathPrefix(`/api`) && Method(`POST`)"
+      service: vibecloner
+      entryPoints: [https]
+      priority: 200
+      middlewares: [vibecloner-login]
+      tls: { certResolver: letsencrypt }
+    https-vibecloner:
+      rule: "Host(`vibecloner.77-216-203-35.sslip.io`)"
+      service: vibecloner
+      entryPoints: [https]
+      priority: 100
+      middlewares: [compressao-estevam@file, vibecloner-ratelimit]
+      tls: { certResolver: letsencrypt }
+    http-vibecloner:
+      rule: "Host(`vibecloner.77-216-203-35.sslip.io`)"
+      service: vibecloner
+      entryPoints: [http]
+      priority: 100
+      middlewares: [redirect-to-https@file]
+  services:
+    vibecloner:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: "http://vibecloner:3000/"

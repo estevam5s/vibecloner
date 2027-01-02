@@ -13,7 +13,6 @@
   },
   "dependencies": {
     "@paper-design/shaders-react": "^0.0.55",
-    "@sparticuz/chromium": "^153.0.0",
     "fflate": "^0.8.4",
     "lucide-react": "^0.542.0",
     "next": "^15.5.31",

@@ -16,7 +16,7 @@ npm install
 cp .env.example .env   # preencha
 npm run dev
 ```
-No Mac o motor usa o Chrome instalado. Na Vercel usa `@sparticuz/chromium`.
+No Mac o motor usa o Chrome instalado. Na VPS usa o Chromium da imagem do Playwright, com a caixa de areia ligada.
 
 ## Banco e arquivos
 Rode no Postgres do Supabase, nesta ordem: `banco/vibecloner.sql` (tabelas `vc_*`, papel `vibecloner_app`) e `banco/arquivos.sql` (balde particular `vibecloner`, com um usuário que possa mudar o esquema `storage`). Os dois podem ser repetidos.
@@ -45,7 +45,9 @@ node testes/fluxo.mjs http://localhost:3000  # ponta a ponta, veja o topo do arq
 ```
 
 ## Publicar
-Vercel CLI, projeto `vibecloner`, de cópia limpa (`git archive`). O push não publica. O relógio diário está em `vercel.json`.
+VPS: `deploy/deploy.sh`, de uma cópia fora do HD. Compila no Mac e envia só o resultado. Volta: `/opt/vibecloner/subir.sh anterior`. A limpeza diária está em `src/instrumentation.ts`. Prova no ar: `testes/producao.mjs`.
+
+Na primeira vez: `deploy/apparmor` em `/etc/apparmor.d/vibecloner`, `deploy/seccomp.json` e a rota `deploy/zz-vibecloner.yaml`.
 
 ## Segurança
 - Rede interna barrada no proxy, também em redirecionamento e subrecurso.
@@ -56,6 +58,6 @@ Vercel CLI, projeto `vibecloner`, de cópia limpa (`git archive`). O push não p
 ## Perguntas
 **Por que não roda na VPS?** Um navegador por captura ocuparia memória e disco que os outros sistemas usam.
 
-**Por que `--disable-gpu`?** Sem isso a fotografia trava no ambiente da Vercel.
+
 
 **Dá para capturar página com login?** Não. Para isso existe a extensão do Chrome.
